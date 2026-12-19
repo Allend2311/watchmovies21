@@ -20,7 +20,7 @@ export function MediaCard({ media, showType = false, onOpen, rank, className }: 
   return (
     <button
       type="button"
-      className={`group block w-full rounded-[14px] text-left outline-none ${className ?? ''}`}
+      className={`group block w-full rounded-[14px] text-left ${className ?? ''}`}
       style={
         {
           '--tw-ring-color': C.ember,

@@ -133,6 +133,7 @@ export function Hero({ media, genres, onDetails, onPlay }: Props) {
               <button
                 type="button"
                 onClick={() => onPlay(media)}
+                data-focus-primary="true"
                 className="inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[13px] font-semibold transition-transform duration-200 hover:scale-[1.02] active:scale-[0.99]"
                 style={{
                   background: C.ink,

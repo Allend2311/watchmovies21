@@ -44,8 +44,14 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
   background: #08080a;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 ::selection {
@@ -245,6 +251,34 @@ body {
   object-fit: contain;
 }
 
+button,
+[role='button'],
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid #ff5a36 !important;
+  outline-offset: 3px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #ff5a36 !important;
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -256,15 +290,37 @@ body {
   }
 }
 
-@media (min-width: 1280px) {
-  :focus-visible {
-    outline: 2px solid #ff5a36;
-    outline-offset: 3px;
-  }
-}
-
 @media (min-width: 2200px) {
   .cinema-shell {
     max-width: 2200px;
   }
+}
+
+/* TV / 10-foot UI --------------------------------------------------------- */
+@media (hover: none) and (pointer: coarse) and (min-width: 960px) {
+  body {
+    font-size: 17px;
+  }
+
+  .cinema-shell {
+    max-width: 96vw;
+  }
+
+  button,
+  [role='button'],
+  select,
+  input {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 1400px) and (min-height: 800px) and (hover: none) {
+  body {
+    font-size: 18px;
+  }
+}
+
+.tv-safe {
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
 }
