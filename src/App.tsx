@@ -28,6 +28,7 @@ import {
   type MediaKind,
   type SortKey,
 } from "./lib/tmdb"
+import { isNativeApp } from "./lib/platform"
 import { C } from "./lib/theme"
 
 const KINDS: { value: MediaKind; label: string }[] = [
@@ -120,6 +121,28 @@ function Logo({ onClick }: { onClick: () => void }) {
 }
 
 export default function App() {
+  useEffect(() => {
+    if (!isNativeApp()) return
+
+    const focusFirstControl = () => {
+      const candidates = Array.from(
+        document.querySelectorAll<HTMLElement>(
+          "[data-focus-primary], button, input, select, [tabindex]:not([tabindex='-1'])",
+        ),
+      )
+      const target = candidates.find(
+        element =>
+          element.offsetParent !== null &&
+          !element.hasAttribute("disabled") &&
+          element.getAttribute("aria-hidden") !== "true",
+      )
+      target?.focus({ preventScroll: true })
+    }
+
+    const frame = requestAnimationFrame(focusFirstControl)
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
   return <Catalogue />
 }
 

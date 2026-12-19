@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Cinéma</string>
+    <string name="title_activity_main">Cinéma</string>
+    <string name="package_name">com.allend2311.watchmovies21</string>
+    <string name="custom_url_scheme">com.allend2311.watchmovies21</string>
+</resources>

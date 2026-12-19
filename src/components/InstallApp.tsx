@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { isNativeApp } from "../lib/platform"
 import { C } from "../lib/theme"
 
 interface InstallPromptEvent extends Event {
@@ -35,6 +36,8 @@ export function InstallApp() {
       window.removeEventListener("appinstalled", onInstalled)
     }
   }, [])
+
+  if (isNativeApp()) return null
 
   const install = async () => {
     if (!installPrompt) {

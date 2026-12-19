@@ -1,0 +1,8 @@
+{
+  "appId": "com.allend2311.watchmovies21",
+  "appName": "Cinéma",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
