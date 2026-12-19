@@ -1,0 +1,86 @@
+// Prisma schema for Cinéma accounts.
+// Data lives in Prisma Postgres. The `users`, `watch_history` and `watchlists`
+// tables pre-date this schema, so every model is mapped to its existing table
+// name and nothing is dropped by `prisma db push`.
+// To run fully offline, switch `provider` to "sqlite" and set
+// DATABASE_URL="file:./dev.db".
+
+generator client {
+  provider = "prisma-client-js"
+  // Rust-free client: no native query engine to ship, which is what makes
+  // Prisma reliable on Netlify Functions. Requires a driver adapter (see
+  // server/db.ts).
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  passwordHash String?
+  avatarUrl    String?
+  role         String   @default("user")
+  sessionVersion Int    @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  watchHistory  WatchHistory[]
+  watchlists    Watchlist[]
+  passwordResets PasswordReset[]
+
+  @@index([createdAt])
+  @@map("users")
+}
+
+model PasswordReset {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("password_resets")
+}
+
+model WatchHistory {
+  id         String   @id
+  userId     String
+  movieId    Int
+  title      String
+  posterPath String?
+  progress   Float    @default(0)
+  watchedAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, movieId])
+  @@index([userId])
+  @@map("watch_history")
+}
+
+model Watchlist {
+  id          String   @id
+  userId      String
+  movieId     Int
+  title       String
+  posterPath  String?
+  voteAverage Float?
+  releaseDate String?
+  mediaType   String   @default("movie")
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, movieId])
+  @@index([userId])
+  @@map("watchlists")
+}

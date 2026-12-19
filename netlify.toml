@@ -1,0 +1,39 @@
+# Netlify deployment: static Vite build + the account API as a Function.
+# Set these in Site configuration → Environment variables:
+#   DATABASE_URL, AUTH_SECRET, SUPABASE_URL, SUPABASE_ANON_KEY (or
+#   SUPABASE_PUBLISHABLE_KEY), SUPABASE_SERVICE_ROLE_KEY (or SUPABASE_SECRET_KEY),
+#   PUBLIC_APP_URL, VITE_TMDB_READ_TOKEN (or VITE_TMDB_API_KEY),
+#   and mail: MAIL_FROM plus one of SMTP_HOST/SMTP_USER/SMTP_PASS,
+#   RESEND_API_KEY or BREVO_API_KEY. Without mail credentials signup fails
+#   with a 502 instead of silently sending nothing.
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+  PUBLIC_APP_URL = "https://watchmovies21.netlify.app"
+
+[functions]
+  node_bundler = "esbuild"
+  # @prisma/client stays external so its runtime is loaded from node_modules.
+  # The generated client lives in .prisma/client and must be shipped next to
+  # it; without this the function fails with
+  # "Cannot find module '.prisma/client/default'".
+  external_node_modules = ["@prisma/client"]
+  included_files = ["node_modules/.prisma/**"]
+
+# /api/* -> Netlify Function. The function reads the original path from
+# event.path/rawUrl, so the splat is only there to keep the URL shape.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# Client-side routes (the verification flow uses #hash, but this keeps deep links safe).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,10 @@
+{
+  "description": "Browse and stream films and TV series with full cast, season and episode details, powered by TMDB.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
