@@ -1,0 +1,14 @@
+.git
+.vercel
+.idea
+node_modules
+dist
+release
+android
+assets-desktop
+electron
+scripts
+*.log
+.env
+.env.*
+!.env.example
