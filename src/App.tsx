@@ -180,7 +180,7 @@ function Rail({ children }: { children: ReactNode }) {
           type="button"
           onClick={() => scroll(direction)}
           aria-label={direction < 0 ? "Scroll left" : "Scroll right"}
-          className={`absolute top-[38%] z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full opacity-0 transition-opacity duration-200 group-hover/rail:opacity-100 lg:flex ${
+          className={`absolute top-[38%] z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full opacity-0 transition-opacity duration-200 group-hover/rail:opacity-100 focus:opacity-100 focus-visible:opacity-100 lg:flex ${
             direction < 0 ? "-left-3" : "-right-3"
           }`}
           style={{
