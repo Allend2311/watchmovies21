@@ -10,6 +10,7 @@ import { ConnectTmdb } from "./components/ConnectTmdb"
 import { DetailModal } from "./components/DetailModal"
 import { Hero } from "./components/Hero"
 import { InstallApp } from "./components/InstallApp"
+import { LandingPage } from "./components/LandingPage"
 import { MediaCard } from "./components/MediaCard"
 import {
   useAnimeSpotlight,
@@ -120,9 +121,30 @@ function Logo({ onClick }: { onClick: () => void }) {
   )
 }
 
+function shouldShowApp(): boolean {
+  const params = new URLSearchParams(window.location.search)
+  const hash = window.location.hash
+  return (
+    isNativeApp() ||
+    params.has("app") ||
+    hash.includes("verify=") ||
+    hash.includes("access_token=")
+  )
+}
+
 export default function App() {
+  const [view, setView] = useState<"landing" | "app">(() =>
+    shouldShowApp() ? "app" : "landing",
+  )
+
   useEffect(() => {
-    if (!isNativeApp()) return
+    const onPopState = () => setView(shouldShowApp() ? "app" : "landing")
+    window.addEventListener("popstate", onPopState)
+    return () => window.removeEventListener("popstate", onPopState)
+  }, [])
+
+  useEffect(() => {
+    if (!isNativeApp() || view !== "app") return
 
     const focusFirstControl = () => {
       const candidates = Array.from(
@@ -141,7 +163,18 @@ export default function App() {
 
     const frame = requestAnimationFrame(focusFirstControl)
     return () => cancelAnimationFrame(frame)
-  }, [])
+  }, [view])
+
+  const openApp = () => {
+    const url = new URL(window.location.href)
+    window.history.pushState({}, "", `${url.pathname}?app${url.hash}`)
+    setView("app")
+    window.scrollTo(0, 0)
+  }
+
+  if (view === "landing" && !isNativeApp()) {
+    return <LandingPage onOpenApp={openApp} />
+  }
 
   return <Catalogue />
 }
