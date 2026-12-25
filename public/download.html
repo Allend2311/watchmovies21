@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#08080a" />
+    <meta name="description" content="Download Cinéma for Windows and Android, or install the web app. Films, series, and anime in one clean, cinema-grade app." />
+    <meta property="og:title" content="Cinéma — Download the app" />
+    <meta property="og:description" content="Films, series, and anime. Install Cinéma on Windows, Android, or as a web app." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./icons/cinema-512.png" />
+    <link rel="icon" type="image/svg+xml" href="./icons/cinema.svg" />
+    <link rel="apple-touch-icon" href="./icons/cinema-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <title>Download Cinéma — Films, Series & Anime</title>
+    <style>
+      :root {
+        --bg: #08080a;
+        --bg-soft: #0e0e12;
+        --surface: #14141a;
+        --surface-2: #1b1b22;
+        --ink: #f6f4ef;
+        --muted: #a3a1ab;
+        --faint: #7b7985;
+        --border: rgba(255,255,255,0.08);
+        --border-strong: rgba(255,255,255,0.18);
+        --ember: #ff5a36;
+        --ember-soft: rgba(255,90,54,0.14);
+        --radius: 16px;
+        --max: 1180px;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+      body {
+        margin: 0;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+      img, svg { display: block; }
+      .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+
+      .ambient {
+        position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        background:
+          radial-gradient(ellipse 70% 55% at 72% -5%, rgba(255,90,54,0.16), transparent 62%),
+          radial-gradient(ellipse 55% 45% at 10% 10%, rgba(120,96,255,0.10), transparent 60%),
+          radial-gradient(ellipse 50% 60% at 50% 100%, rgba(255,90,54,0.06), transparent 60%),
+          #08080a;
+      }
+      .grain {
+        position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.035;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      /* Nav */
+      .nav {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+        border-bottom: 1px solid transparent;
+        transition: background .25s ease, border-color .25s ease, backdrop-filter .25s ease;
+      }
+      .nav.scrolled {
+        background: rgba(8,8,10,0.82);
+        border-bottom-color: var(--border);
+        backdrop-filter: blur(20px) saturate(140%);
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
+      }
+      .nav-inner {
+        width: min(var(--max), calc(100% - 48px)); margin: 0 auto;
+        height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 10px; }
+      .brand-mark {
+        width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: var(--bg);
+        display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      }
+      .brand-name {
+        font-family: 'Inter Tight', sans-serif; font-size: 20px; font-weight: 600;
+        letter-spacing: -0.03em; color: var(--ink);
+      }
+      .brand-name span { color: var(--ember); }
+      .nav-links { display: flex; align-items: center; gap: 8px; }
+      .nav-link {
+        padding: 10px 14px; font-size: 13px; color: var(--muted); border-radius: 999px;
+        transition: color .18s ease, background .18s ease;
+      }
+      .nav-link:hover { color: var(--ink); background: rgba(255,255,255,0.05); }
+      .nav-cta {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600;
+        background: var(--ink); color: var(--bg);
+        transition: transform .18s ease, box-shadow .18s ease;
+      }
+      .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 30px -10px rgba(255,255,255,0.25); }
+      @media (max-width: 720px) {
+        .nav-link.hide-mobile { display: none; }
+        .nav-inner { height: 64px; }
+        .wrap, .nav-inner { width: min(var(--max), calc(100% - 40px)); }
+      }
+
+      /* Hero */
+      .hero { position: relative; z-index: 1; padding: 132px 0 34px; }
+      .hero-grid {
+        display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 48px; align-items: end;
+      }
+      .eyebrow {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+        color: var(--ember); margin-bottom: 22px;
+      }
+      .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--ember); flex-shrink: 0; }
+      h1 {
+        font-family: 'Inter Tight', sans-serif;
+        font-size: clamp(2.6rem, 6.2vw, 4.8rem);
+        line-height: 0.96; letter-spacing: -0.055em; font-weight: 600;
+        margin: 0 0 24px; max-width: 760px;
+        text-wrap: balance;
+      }
+      h1 .muted-word { color: #d0cdc7; }
+      .hero-lead {
+        font-size: 16px; line-height: 1.75; color: var(--muted);
+        max-width: 560px; margin: 0 0 32px;
+      }
+      .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 28px; }
+      .btn-primary {
+        display: inline-flex; align-items: center; gap: 10px;
+        padding: 15px 26px; border-radius: 999px;
+        background: var(--ink); color: var(--bg);
+        font-size: 14px; font-weight: 600;
+        transition: transform .18s ease, box-shadow .18s ease;
+        box-shadow: 0 8px 28px -10px rgba(255,255,255,0.18);
+      }
+      .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -10px rgba(255,255,255,0.28); }
+      .btn-secondary {
+        display: inline-flex; align-items: center; gap: 10px;
+        padding: 14px 24px; border-radius: 999px;
+        background: rgba(255,255,255,0.04); color: var(--ink);
+        border: 1px solid var(--border-strong);
+        font-size: 14px; font-weight: 500;
+        transition: background .18s ease, border-color .18s ease, transform .18s ease;
+      }
+      .btn-secondary:hover { background: rgba(255,255,255,0.08); transform: translateY(-1px); }
+      .hero-meta {
+        display: flex; flex-wrap: wrap; gap: 10px 22px;
+        font-size: 12px; color: var(--faint);
+      }
+      .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+      .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ember); flex-shrink: 0; }
+
+      /* Device mock */
+      .hero-visual { position: relative; }
+      .device {
+        position: relative;
+        border-radius: 24px;
+        background: linear-gradient(180deg, #1a1a22 0%, #101014 100%);
+        border: 1px solid rgba(255,255,255,0.10);
+        box-shadow: 0 40px 100px -30px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.04), 0 0 120px -40px rgba(255,90,54,0.25);
+        overflow: hidden;
+        transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
+        transition: transform .5s ease;
+      }
+      .device:hover { transform: perspective(1200px) rotateY(-2deg) rotateX(1deg) translateY(-4px); }
+      .device-top {
+        display: flex; align-items: center; gap: 7px;
+        padding: 14px 16px; border-bottom: 1px solid var(--border);
+        background: rgba(255,255,255,0.02);
+      }
+      .device-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.12); }
+      .device-dot:nth-child(1) { background: #ff5f57; }
+      .device-dot:nth-child(2) { background: #febc2e; }
+      .device-dot:nth-child(3) { background: #28c840; }
+      .device-url {
+        margin-left: 10px; font-size: 11px; color: var(--faint);
+        padding: 6px 12px; border-radius: 8px; background: rgba(0,0,0,0.25);
+        border: 1px solid rgba(255,255,255,0.05);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .device-screen {
+        aspect-ratio: 16 / 10;
+        background:
+          linear-gradient(to top, #08080a 0%, rgba(8,8,10,0.0) 45%),
+          linear-gradient(to right, #08080a 0%, rgba(8,8,10,0.15) 38%, rgba(8,8,10,0.0) 72%),
+          radial-gradient(ellipse 85% 85% at 75% 30%, #6a3322 0%, #2c1820 35%, #141018 70%, #08080a 100%);
+        position: relative; overflow: hidden;
+      }
+      .screen-ui { position: absolute; inset: 0; padding: 28px 28px 24px; display: flex; flex-direction: column; justify-content: flex-end; }
+      .screen-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ember); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+      .screen-tag::before { content:''; width: 18px; height: 1px; background: var(--ember); }
+      .screen-title { font-family: 'Inter Tight', sans-serif; font-size: clamp(28px, 4vw, 44px); font-weight: 600; letter-spacing: -0.04em; line-height: 0.95; margin: 0 0 10px; }
+      .screen-sub { font-size: 11px; color: #c9c6cf; max-width: 280px; line-height: 1.6; margin: 0 0 16px; }
+      .screen-actions { display: flex; gap: 8px; align-items: center; }
+      .screen-btn { padding: 9px 16px; border-radius: 999px; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+      .screen-btn.play { background: var(--ink); color: #08080a; }
+      .screen-btn.ghost { border: 1px solid rgba(255,255,255,0.22); color: var(--ink); background: rgba(255,255,255,0.04); }
+      .screen-posters { position: absolute; right: 20px; bottom: 20px; display: flex; gap: 10px; align-items: flex-end; }
+      .poster {
+        width: 72px; aspect-ratio: 2/3; border-radius: 10px;
+        border: 1px solid rgba(255,255,255,0.10);
+        box-shadow: 0 14px 30px -10px rgba(0,0,0,0.8);
+      }
+      .poster:nth-child(1) { background: linear-gradient(180deg, #7a5a46, #2a1a18); transform: translateY(10px); }
+      .poster:nth-child(2) { background: linear-gradient(180deg, #465a7a, #181c2a); }
+      .poster:nth-child(3) { background: linear-gradient(180deg, #5a7a62, #182a1e); transform: translateY(-8px); opacity: 0.9; }
+      @media (max-width: 980px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+        .hero-visual { max-width: 720px; }
+        .device { transform: none; }
+        .device:hover { transform: translateY(-4px); }
+      }
+      @media (max-width: 640px) {
+        .hero { padding: 118px 0 40px; }
+        .screen-posters { display: none; }
+        .hero-lead { font-size: 15px; }
+      }
+
+      /* Sections */
+      .section { position: relative; z-index: 1; padding: 10px 0 0; }
+      .section-head { margin-bottom: 26px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+      .section-label {
+        font-size: 10px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+        color: var(--faint); margin-bottom: 10px;
+      }
+      .section-title {
+        font-family: 'Inter Tight', sans-serif; font-size: clamp(28px, 4vw, 44px);
+        font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; margin: 0;
+      }
+      .section-title em { font-style: normal; color: #b9b6bf; }
+      .section-note { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 440px; margin: 0; }
+
+      /* Download cards */
+      .download-grid {
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px;
+      }
+      .dl-card {
+        position: relative;
+        background: linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.015) 100%);
+        border: 1px solid var(--border);
+        border-radius: 22px; padding: 26px;
+        display: flex; flex-direction: column; min-height: 0;
+        transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+        overflow: hidden;
+      }
+      .dl-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.16); box-shadow: 0 24px 60px -28px rgba(0,0,0,0.8); }
+      .dl-card.featured {
+        background: linear-gradient(180deg, rgba(255,90,54,0.12) 0%, rgba(255,255,255,0.02) 100%);
+        border-color: rgba(255,90,54,0.28);
+        box-shadow: 0 0 0 1px rgba(255,90,54,0.08), 0 30px 80px -30px rgba(255,90,54,0.20);
+      }
+      .dl-card.featured:hover { box-shadow: 0 0 0 1px rgba(255,90,54,0.16), 0 36px 90px -30px rgba(255,90,54,0.28); }
+      .dl-badge {
+        display: inline-flex; align-self: flex-start;
+        padding: 6px 10px; border-radius: 999px;
+        font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--ember); background: var(--ember-soft); border: 1px solid rgba(255,90,54,0.20);
+        margin-bottom: 22px;
+      }
+      .dl-badge.neutral { color: var(--muted); background: rgba(255,255,255,0.04); border-color: var(--border); }
+      .dl-icon {
+        width: 46px; height: 46px; border-radius: 14px;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+        color: var(--ink); margin-bottom: 20px;
+      }
+      .dl-card.featured .dl-icon { background: rgba(255,90,54,0.14); border-color: rgba(255,90,54,0.22); color: #ff8a72; }
+      .dl-name {
+        font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 600;
+        letter-spacing: -0.03em; margin: 0 0 6px; color: var(--ink);
+      }
+      .dl-platform { font-size: 12px; color: var(--faint); margin: 0 0 16px; }
+      .dl-desc { font-size: 13px; line-height: 1.75; color: var(--muted); margin: 0; flex: 1; }
+      .dl-meta {
+        display: flex; flex-wrap: wrap; gap: 6px 14px;
+        margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border);
+        font-size: 11px; color: var(--faint);
+      }
+      .dl-meta span { display: inline-flex; align-items: center; gap: 6px; }
+      .dl-actions { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+      .dl-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        padding: 13px 18px; border-radius: 12px;
+        font-size: 13px; font-weight: 600; text-align: center;
+        transition: transform .18s ease, background .18s ease, box-shadow .18s ease, border-color .18s ease;
+        border: 1px solid transparent;
+      }
+      .dl-btn.primary { background: var(--ink); color: var(--bg); }
+      .dl-btn.primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px -12px rgba(255,255,255,0.25); }
+      .dl-btn.ember { background: var(--ember); color: #fff; }
+      .dl-btn.ember:hover { transform: translateY(-1px); box-shadow: 0 14px 30px -12px rgba(255,90,54,0.55); }
+      .dl-btn.ghost { background: transparent; color: var(--muted); border-color: var(--border); }
+      .dl-btn.ghost:hover { color: var(--ink); border-color: var(--border-strong); background: rgba(255,255,255,0.03); }
+      .dl-btn svg { flex-shrink: 0; }
+      @media (max-width: 1100px) { .download-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 640px) { .download-grid { grid-template-columns: 1fr; } .dl-card { min-height: 0; } }
+
+      .info-strip {
+        margin-top: 18px; padding: 18px 20px; border-radius: 16px;
+        background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+        display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between;
+      }
+      .info-strip p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.7; }
+      .info-strip a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,0.25); }
+      .info-strip a:hover { text-decoration-color: var(--ember); }
+
+      /* Features */
+      .features { padding: 72px 0 0; }
+      .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+      .feature { padding: 24px; border-radius: 20px; background: rgba(255,255,255,0.025); border: 1px solid var(--border); }
+      .feature-icon {
+        width: 40px; height: 40px; border-radius: 12px; margin-bottom: 18px;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(255,90,54,0.10); color: #ff8a72; border: 1px solid rgba(255,90,54,0.16);
+      }
+      .feature h3 { font-family: 'Inter Tight', sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px; }
+      .feature p { margin: 0; font-size: 13px; line-height: 1.75; color: var(--muted); }
+      @media (max-width: 900px) { .feature-grid { grid-template-columns: 1fr; } }
+
+      /* Steps */
+      .steps { padding: 72px 0 0; }
+      .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+      .step { padding: 24px; border-radius: 20px; border: 1px solid var(--border); background: rgba(255,255,255,0.02); }
+      .step-num {
+        font-family: 'Inter Tight', sans-serif; font-size: 12px; font-weight: 700;
+        color: var(--ember); letter-spacing: 0.1em; margin-bottom: 16px;
+        display: flex; align-items: center; gap: 12px;
+      }
+      .step-num::after { content: ''; height: 1px; flex: 1; background: linear-gradient(to right, rgba(255,90,54,0.35), transparent); }
+      .step h3 { font-family: 'Inter Tight', sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 8px; }
+      .step p { margin: 0; font-size: 13px; line-height: 1.75; color: var(--muted); }
+      .step code { font-size: 11px; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,0.06); color: #ddd8d0; border: 1px solid rgba(255,255,255,0.06); }
+      @media (max-width: 900px) { .steps-grid { grid-template-columns: 1fr; } }
+
+      /* Footer */
+      .footer { position: relative; z-index: 1; margin-top: 40px; padding: 24px 0 36px; border-top: 1px solid var(--border); }
+      .footer-inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+      .footer-brand { font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.03em; }
+      .footer-brand span { color: var(--ember); }
+      .footer-tag { margin-top: 6px; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--faint); }
+      .footer-right { text-align: right; }
+      .footer-links { display: flex; gap: 18px; justify-content: flex-end; margin-bottom: 10px; flex-wrap: wrap; }
+      .footer-links a { font-size: 12px; color: var(--muted); transition: color .18s; }
+      .footer-links a:hover { color: var(--ink); }
+      .footer-copy { font-size: 11px; color: var(--faint); margin: 0; }
+      @media (max-width: 640px) { .footer-right { text-align: left; } .footer-links { justify-content: flex-start; } }
+
+      .reveal { opacity: 0; transform: translateY(16px); animation: reveal .7s cubic-bezier(.22,.7,.3,1) forwards; }
+      .reveal.d1 { animation-delay: .08s; } .reveal.d2 { animation-delay: .16s; } .reveal.d3 { animation-delay: .24s; } .reveal.d4 { animation-delay: .32s; }
+      @keyframes reveal { to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal { opacity: 1; transform: none; animation: none; }
+        .device, .device:hover { transform: none; }
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <nav class="nav" id="nav">
+      <div class="nav-inner">
+        <a class="brand" href="./" aria-label="Cinéma home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,3.5 20,12 6,20.5"/></svg>
+          </span>
+          <span class="brand-name">cinéma<span>.</span></span>
+        </a>
+        <div class="nav-links">
+          <a class="nav-link hide-mobile" href="https://github.com/Allend2311/watchmovies21" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="nav-cta" href="./">
+            Open app
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="section" id="download" style="padding-top:120px; min-height: calc(100vh - 120px); display:flex; align-items:flex-start;">
+        <div class="wrap" style="width:min(1180px, calc(100% - 48px));">
+          <div class="section-head" style="margin-bottom:18px;">
+            <div>
+              <p class="section-label">Download</p>
+              <h2 class="section-title">Pick your <em>platform.</em></h2>
+            </div>
+          </div>
+
+          <div class="download-grid">
+            <!-- Windows -->
+            <article class="dl-card featured">
+              <span class="dl-badge">Recommended</span>
+              <div class="dl-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.45v7.05H3V5.5Zm0 13L10.5 19.55V12.5H3v6Zm8.5.17L21 20V12.5h-9.5v6.17Zm0-14.34V11.5H21V4l-9.5 1.33Z"/></svg>
+              </div>
+              <h3 class="dl-name">Windows</h3>
+              <p class="dl-platform">Windows 10 / 11 · 64-bit</p>
+              
+              <div class="dl-meta">
+                <span><span class="dot" aria-hidden="true"></span>Installer .exe</span>
+                <span>v1.0.0</span>
+              </div>
+              <div class="dl-actions">
+                <a class="dl-btn ember" href="https://github.com/Allend2311/watchmovies21/releases/latest/download/Cinema-Setup-1.0.0.exe">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
+                  Download for Windows
+                </a>
+                <a class="dl-btn ghost" href="https://github.com/Allend2311/watchmovies21/releases/latest/download/Cinema-Portable-1.0.0.exe">Portable .exe</a>
+              </div>
+            </article>
+
+            <!-- Android -->
+            <article class="dl-card">
+              <span class="dl-badge neutral">Mobile &amp; TV</span>
+              <div class="dl-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.63.63 0 1 0-1.09-.63l-1.86 3.23A8.36 8.36 0 0 0 12 7.9a8.36 8.36 0 0 0-4.49.99L5.65 5.67a.63.63 0 1 0-1.09.63L6.4 9.48A7.86 7.86 0 0 0 3 16.02V17a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-.98a7.86 7.86 0 0 0-3.4-6.54ZM7.75 14.5a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Zm8.5 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Z"/></svg>
+              </div>
+              <h3 class="dl-name">Android</h3>
+              <p class="dl-platform">Android phones, tablets &amp; Google TV</p>
+              
+              <div class="dl-meta">
+                <span><span class="dot" aria-hidden="true"></span>APK package</span>
+                <span>v1.0.0</span>
+              </div>
+              <div class="dl-actions">
+                <a class="dl-btn primary" href="https://github.com/Allend2311/watchmovies21/releases/latest/download/app-debug.apk">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
+                  Download APK
+                </a>
+                <a class="dl-btn ghost" href="https://github.com/Allend2311/watchmovies21/blob/main/NATIVE_APPS.md" target="_blank" rel="noopener noreferrer">Sideload guide</a>
+              </div>
+            </article>
+
+            <!-- Web app -->
+            <article class="dl-card">
+              <span class="dl-badge neutral">Any device</span>
+              <div class="dl-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 4 5.2 4 8.5s-1.5 6.1-4 8.5c-2.5-2.4-4-5.2-4-8.5s1.5-6.1 4-8.5Z"/></svg>
+              </div>
+              <h3 class="dl-name">Web app</h3>
+              <p class="dl-platform">Browser · PWA install</p>
+              
+              <div class="dl-meta">
+                <span><span class="dot" aria-hidden="true"></span>Instant</span>
+                <span>No install required</span>
+              </div>
+              <div class="dl-actions">
+                <a class="dl-btn primary" href="./">
+                  Open Cinéma
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                <button class="dl-btn ghost" id="pwa-install-btn" type="button">Install as app</button>
+              </div>
+            </article>
+
+            <!-- Source / All releases -->
+            <article class="dl-card">
+              <span class="dl-badge neutral">Developers</span>
+              <div class="dl-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13 7l-2 10"/></svg>
+              </div>
+              <h3 class="dl-name">Source</h3>
+              <p class="dl-platform">GitHub · Build it yourself</p>
+              
+              <div class="dl-meta">
+                <span><span class="dot" aria-hidden="true"></span>Open source</span>
+                <span>MIT-friendly</span>
+              </div>
+              <div class="dl-actions">
+                <a class="dl-btn primary" href="https://github.com/Allend2311/watchmovies21/releases" target="_blank" rel="noopener noreferrer">
+                  All releases
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+                <a class="dl-btn ghost" href="https://github.com/Allend2311/watchmovies21" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+              </div>
+            </article>
+          </div>
+
+
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div>
+          <div class="footer-brand">cinéma<span>.</span></div>
+          <p class="footer-tag">Films, series &amp; anime</p>
+        </div>
+        <div class="footer-right">
+          <div class="footer-links">
+            <a href="./">Open app</a>
+            <a href="https://github.com/Allend2311/watchmovies21" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/Allend2311/watchmovies21/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          </div>
+          <p class="footer-copy">&copy; <span id="year"></span> Cinéma. Built for movie nights.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Nav scroll state
+      const nav = document.getElementById('nav');
+      const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // Year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // PWA install prompt
+      let deferredPrompt = null;
+      const installBtn = document.getElementById('pwa-install-btn');
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.textContent = 'Install as app';
+      });
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          if (outcome === 'accepted') installBtn.textContent = 'App installed';
+          return;
+        }
+        // Fallback: go to the app where the existing install flow lives
+        window.location.href = './';
+      });
+
+      // If already installed, update button
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        installBtn.textContent = 'Already installed';
+        installBtn.disabled = true;
+        installBtn.style.opacity = '0.6';
+        installBtn.style.cursor = 'default';
+      }
+    </script>
+  </body>
+</html>

@@ -983,9 +983,20 @@ function Catalogue() {
                 A quiet, cinema-grade way to browse films, series and anime.
               </p>
             </div>
-            <p className="text-[9px] uppercase tracking-[0.18em]" style={{ color: C.dim }}>
-              Catalogue &amp; artwork from TMDB · Playback via third-party providers
-            </p>
+            <div className="flex flex-col items-start gap-2 sm:items-end">
+              <a
+                href="./download.html"
+                className="text-[11px] transition-colors"
+                style={{ color: C.muted }}
+                onMouseEnter={event => (event.currentTarget.style.color = C.ink)}
+                onMouseLeave={event => (event.currentTarget.style.color = C.muted)}
+              >
+                Download the app
+              </a>
+              <p className="text-[9px] uppercase tracking-[0.18em]" style={{ color: C.dim }}>
+                Catalogue &amp; artwork from TMDB — Playback via third-party providers
+              </p>
+            </div>
           </div>
         </footer>
       </main>
