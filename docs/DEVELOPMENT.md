@@ -89,7 +89,7 @@ shouldShowApp():
 - `/#verify=...` → `Catalogue` (email verification screen)
 - `/download.html` → standalone static copy of the install page in `public/`
 
-Clicking **Open app** pushes `?app` onto history; browser Back returns to the landing page via `popstate`.
+Clicking **Open app** pushes `?app` onto history; browser Back returns to the landing page via `popstate`. The in-app **Install** button (`src/components/InstallApp.tsx`) and footer **Download the app** link call `openDownload`, which removes `?app` and switches straight to the landing page (Windows/Android/PWA downloads).
 
 ### Backend (`server/` & `prisma/`)
 

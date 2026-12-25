@@ -172,11 +172,19 @@ export default function App() {
     window.scrollTo(0, 0)
   }
 
+  const openDownload = () => {
+    const url = new URL(window.location.href)
+    url.searchParams.delete("app")
+    window.history.pushState({}, "", `${url.pathname}${url.search}${url.hash}`)
+    setView("landing")
+    window.scrollTo(0, 0)
+  }
+
   if (view === "landing" && !isNativeApp()) {
     return <LandingPage onOpenApp={openApp} />
   }
 
-  return <Catalogue />
+  return <Catalogue onOpenDownload={openDownload} />
 }
 
 function SectionHeading({
@@ -282,7 +290,7 @@ function Chip({
   )
 }
 
-function Catalogue() {
+function Catalogue({ onOpenDownload }: { onOpenDownload: () => void }) {
   const credentials = useTmdbCredentials()
   const configured = credentials !== null
 
@@ -594,7 +602,7 @@ function Catalogue() {
                   </span>
                 )}
 
-                <InstallApp />
+                <InstallApp onOpenDownload={onOpenDownload} />
               </div>
             </>
           )}
@@ -1019,6 +1027,10 @@ function Catalogue() {
             <div className="flex flex-col items-start gap-2 sm:items-end">
               <a
                 href="./download.html"
+                onClick={event => {
+                  event.preventDefault()
+                  onOpenDownload()
+                }}
                 className="text-[11px] transition-colors"
                 style={{ color: C.muted }}
                 onMouseEnter={event => (event.currentTarget.style.color = C.ink)}
